@@ -10,11 +10,9 @@ body{background:#121316;color:#f1f3f4;display:flex;justify-content:center;min-he
 .app{width:100%;max-width:420px;min-height:100vh;background:#1e1f22;display:flex;flex-direction:column}
 .scr{display:none;flex-direction:column;flex:1}.scr.act{display:flex}
 .cov{background:linear-gradient(180deg,#f8e8ec,#f3d7df);color:#2b2124;justify-content:center;align-items:center;padding:32px 24px;text-align:center}
-.ct{font-size:36px;font-weight:800;color:#c93b6b;margin:14px 0 8px}
-.cs{font-size:15px;color:#6e565e;margin-bottom:22px}
-.pi{width:100%;max-width:250px;padding:14px;border-radius:16px;border:2px solid #e5b7c6;background:#fff;font-size:20px;text-align:center;margin-bottom:10px;font-weight:700;letter-spacing:3px;color:#2b2124}
-.er{color:#d93025;font-size:13px;min-height:18px;margin-bottom:10px;font-weight:600}
-.pb{width:100%;max-width:250px;padding:15px;border-radius:999px;border:none;background:#e85d8a;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.ct{font-size:42px;font-weight:800;color:#c93b6b;margin:14px 0 8px}
+.cs{font-size:15px;color:#6e565e;margin-bottom:24px}
+.pb{width:100%;max-width:250px;padding:16px;border-radius:999px;border:none;background:#e85d8a;color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(232,93,138,.35)}
 .hd{background:#f5e6ea;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .lb{font-weight:700;font-size:15px;color:#3a2d31}
 .hr{display:flex;align-items:center;gap:10px}
@@ -58,17 +56,9 @@ body{background:#121316;color:#f1f3f4;display:flex;justify-content:center;min-he
 </head>
 <body>
 <div class="app">
-  <div id="s1" class="scr cov act">
-    <div id="p1"></div>
-    <div class="ct">Закрытый доступ</div>
-    <div class="cs">Введи секретный пароль</div>
-    <input type="text" inputmode="numeric" id="pin" class="pi" placeholder="•••••">
-    <div id="perr" class="er"></div>
-    <button type="button" class="pb" onclick="chk()">Войти</button>
-  </div>
-  <div id="s2" class="scr cov">
+  <div id="s2" class="scr cov act">
     <div id="p2"></div>
-    <div class="ct" style="font-size:42px">Свинка</div>
+    <div class="ct">Свинка</div>
     <div class="cs">Сможешь растопить её сердечко?</div>
     <button type="button" class="pb" onclick="go('s3');upd()">Играть</button>
   </div>
@@ -114,7 +104,7 @@ body{background:#121316;color:#f1f3f4;display:flex;justify-content:center;min-he
     <button type="button" class="pb" onclick="rst()">Сыграть ещё раз</button>
   </div>
 </div> <script>
-const PASS="12512";let st={l:1,s:0,c:25,tp:1,ul:0,o:"none"};
+let st={l:1,s:0,c:25,tp:1,ul:0,o:"none"};
 const LV={
 1:{n:"Агрессия",bg:"#3b2428",cl:"#f28b82",br:"#5c333a",t:"Опять наглый тип припёрся...",s:"Хрю! Чего уставился? Проваливай!",a:[{i:"ps",l:"Толкнуть",c:1,p:-6},{i:"in",l:"Обозвать",c:1,p:-5},{i:"ph",l:"Погладить по голове",c:5,p:4},{i:"cm",l:"Комплимент",c:10,p:6}]},
 2:{n:"Недоверие",bg:"#3d3122",cl:"#fdd663",br:"#614d33",t:"Хм, вроде не совсем безнадёжный...",s:"Ну и чего вернулся? Думаешь, растаю?",a:[{i:"ps",l:"Толкнуть",c:3,p:-8},{i:"in",l:"Обозвать",c:5,p:-7},{i:"ph",l:"Погладить по голове",c:20,p:4},{i:"cm",l:"Комплимент",c:35,p:6},{i:"pr",l:"Похвалить",c:60,p:7},{i:"pc",l:"Погладить по щеке",c:80,p:8}]},
@@ -148,7 +138,6 @@ if(oi==="trk")ot='<path d="M46 132Q100 148 154 132L150 168Q100 178 50 168Z" fill
 if(oi==="crn")ot='<path d="M76 46L82 24 94 38 100 20 106 38 118 24 124 46Z" fill="#ffd600" stroke="#ff8f00" stroke-width="2"/>';
 return `<svg class="ps" viewBox="0 0 200 190">${ht}<path d="M54 66L42 36 76 52Z" fill="#f48fb1" stroke="#e57399" stroke-width="3"/><path d="M146 66L158 36 124 52Z" fill="#f48fb1" stroke="#e57399" stroke-width="3"/><rect x="66" y="166" width="18" height="16" rx="6" fill="#f48fb1"/><rect x="116" y="166" width="18" height="16" rx="6" fill="#f48fb1"/>${oi==="trk"?ot:""}<circle cx="100" cy="94" r="50" fill="#f8bbd0" stroke="#e57399" stroke-width="3"/>${bl}<circle cx="78" cy="88" r="5.5" fill="#2b1b20"/><circle cx="122" cy="88" r="5.5" fill="#2b1b20"/>${bw}<ellipse cx="100" cy="106" rx="18" ry="13" fill="#f48fb1" stroke="#e57399" stroke-width="2.5"/><circle cx="93" cy="106" r="3" fill="#880e4f"/><circle cx="107" cy="106" r="3" fill="#880e4f"/>${mt}${oi!=="trk"?ot:""}</svg>`}
 function go(id){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("act"));document.getElementById(id).classList.add("act")}
-function chk(){if(document.getElementById("passInput").value.trim()===PASS){document.getElementById("perr").textContent="";go("s2")}else{document.getElementById("perr").textContent="Неверный пароль! Введи 12512"}}
 const UP=[{l:1,g:2,c:15},{l:2,g:4,c:40},{l:3,g:8,c:100}];
 function bup(i){const u=UP[i];if(st.ul===i&&st.c>=u.c){st.c-=u.c;st.tp=u.g;st.ul=u.l;rclk()}}
 function rclk(){document.getElementById("cl").textContent=`Ур. ${st.l}/6`;document.getElementById("cco").textContent=st.c;document.getElementById("ptp").textContent=`+${st.tp} мон.`;document.getElementById("ul").textContent=`Уровень ${st.ul}/3`;document.getElementById("uls").innerHTML=UP.map((u,i)=>{let b=st.ul>i?'<button class="ub ow">Куплено</button>':(st.ul===i&&st.c>=u.c?`<button class="ub by" onclick="bup(${i})">Купить</button>`:`<button class="ub lk">${st.ul===i?"Не хватает":"Закрыто"}</button>`);return`<div class="ui"><div><div style="font-size:14px;font-weight:700">+${u.g} монеты за тык</div><div style="font-size:12px;color:#9aa0a6">Цена: 🪙 ${u.c}</div></div>${b}</div>`}).join("")}
@@ -159,10 +148,9 @@ function gfd(i){const f=FD.find(x=>x.i===i);if(st.c<f.c){document.getElementById
 function eot(i){const o=OT.find(x=>x.i===i);if(o.c>0&&st.o!==i){if(st.c<o.c){document.getElementById("sq").textContent=`Хрю! Нужно ${o.c} мон.!`;return}st.c-=o.c;st.s+=6;dlt(6)}st.o=i;tgl();document.getElementById("sq").textContent="Хрю! Как я выгляжу? Супер!";chkl();upd()}
 function chkl(){if(st.s>=100){if(st.l<6){st.l+=1;st.s=0;document.getElementById("tt").textContent=LV[st.l].t;document.getElementById("sq").textContent=LV[st.l].s}else{document.getElementById("p4").innerHTML=pig(6,st.o,1);go("s5")}}} function upd(){const d=LV[st.l];document.getElementById("tl").textContent=`Ур. ${st.l}/6`;document.getElementById("ml").textContent=`Уровень ${st.l} из 6`;document.getElementById("cc").textContent=st.c;document.getElementById("sv").textContent=st.s;document.getElementById("bf").style.width=`${Math.min(100,st.s)}%`;const b=document.getElementById("sb");b.textContent=d.n;b.style.background=d.bg;b.style.color=d.cl;b.style.borderColor=d.br;document.getElementById("p3").innerHTML=pig(st.l,st.o);document.getElementById("ag").innerHTML=d.a.map(a=>a.sp?`<button type="button" class="ab sc" onclick="tgl('${a.sp}')">${a.l}</button>`:`<button type="button" class="ab ${st.c<a.c?"ds":""}" onclick="act('${a.i}',${a.c},${a.p})"><span>${a.l}</span><span class="ap">🪙 ${a.c}</span></button>`).join("");document.getElementById("fg").innerHTML=FD.filter(f=>f.m<=st.l).map(f=>`<button type="button" class="ab ${st.c<f.c?"ds":""}" onclick="gfd('${f.i}')"><span>${f.n}</span><span class="ap">🪙 ${f.c}</span></button>`).join("");document.getElementById("og").innerHTML=OT.map(o=>`<button type="button" class="ab ${st.c<o.c&&st.o!==o.i?"ds":""}" onclick="eot('${o.i}')"><span>${o.n}</span><span class="ap">${o.c>0?"🪙 "+o.c:"Бесплатно"}</span></button>`).join("")}
 function rst(){st={l:1,s:0,c:25,tp:1,ul:0,o:"none"};document.getElementById("tt").textContent=LV[1].t;document.getElementById("sq").textContent=LV[1].s;go("s2")}
-document.getElementById("p1").innerHTML=pig(3,"bow");document.getElementById("p2").innerHTML=pig(4,"none");
+document.getElementById("p2").innerHTML=pig(4,"none");
 </script>
 </body>
 </html>
-
 
 

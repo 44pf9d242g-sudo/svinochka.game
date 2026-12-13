@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Свинка</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#121316;color:#f1f3f4;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:420px;min-height:100vh;background:#1e1f22;display:flex;flex-direction:column}
+.scr{display:none;flex-direction:column;flex:1}.scr.act{display:flex}
+.cov{background:linear-gradient(180deg,#f8e8ec,#f3d7df);color:#2b2124;justify-content:center;align-items:center;padding:32px 24px;text-align:center}
+.ct{font-size:36px;font-weight:800;color:#c93b6b;margin:14px 0 8px}
+.cs{font-size:15px;color:#6e565e;margin-bottom:22px}
+.pi{width:100%;max-width:250px;padding:14px;border-radius:16px;border:2px solid #e5b7c6;background:#fff;font-size:20px;text-align:center;margin-bottom:10px;font-weight:700;letter-spacing:3px;color:#2b2124}
+.er{color:#d93025;font-size:13px;min-height:18px;margin-bottom:10px;font-weight:600}
+.pb{width:100%;max-width:250px;padding:15px;border-radius:999px;border:none;background:#e85d8a;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.hd{background:#f5e6ea;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.lb{font-weight:700;font-size:15px;color:#3a2d31}
+.hr{display:flex;align-items:center;gap:10px}
+.cp{background:#fff5d6;border:1.5px solid #f0c95c;padding:5px 12px;border-radius:999px;font-weight:800;color:#8c6200;font-size:15px}
+.tb{background:#a8c7fa;color:#062e6f;border:none;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.tb.bk{background:#303136;color:#e3e3e3}
+.st{background:#f8ecef;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative;min-height:320px}
+.bb{display:flex;flex-direction:column;gap:8px}
+.tx{background:rgba(255,255,255,.85);border:1.5px dashed #c8b6bc;border-radius:14px;padding:8px 12px}
+.tl{font-size:11px;color:#7a686e;font-weight:600}.tt{font-size:13px;color:#4a3d41;font-style:italic}
+.sx{background:#fff;border:1.5px solid #e57399;border-radius:14px;padding:10px 14px}
+.sl{font-size:11px;color:#d64576;font-weight:700}.sq{font-size:14px;color:#221a1d;font-weight:600}
+.pw{display:flex;flex-direction:column;align-items:center;margin:auto 0;position:relative}
+.ps{width:155px;height:155px;transition:transform .2s}
+.sh{width:110px;height:14px;background:rgba(180,120,140,.25);border-radius:50%;margin-top:-6px}
+.fd{position:absolute;top:10px;right:20px;font-weight:800;font-size:18px;opacity:0;transition:all .6s}
+.fd.show{opacity:1;transform:translateY(-24px)}
+.pn{background:#1e1f22;padding:16px;border-radius:20px 20px 0 0;margin-top:-12px}
+.ph{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.bg{width:100%;height:8px;background:#33353a;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.bf{height:100%;background:linear-gradient(90deg,#81c995,#4caf50);width:0%;transition:width .3s}
+.sr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sp{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab{background:#2a2b30;border:1px solid #3c3e45;border-radius:14px;padding:11px 12px;color:#f1f3f4;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px;font-weight:600;text-align:left}
+.ab.ds{opacity:.45}.ab.sc{background:#263244;border-color:#3d5273;grid-column:span 2;justify-content:center;color:#a8c7fa}
+.ap{color:#fdd663;font-weight:700;font-size:12px}
+.dw{display:none;background:#25262b;border:1px solid #3c3e45;border-radius:16px;padding:12px;margin-top:10px}.dw.op{display:block}
+.dh{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:700;color:#a8c7fa}
+.cb{flex:1;background:#4a4547;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.pt{background:#fff;color:#d64576;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:10px;display:inline-block}
+.hz{position:relative;margin:16px 0;display:flex;justify-content:center;align-items:center}
+.hp{width:170px;height:48px;background:#262528;border-radius:999px;position:absolute}
+.hb{position:relative;z-index:2;background:none;border:none;cursor:pointer}.hb:active{transform:scale(.88)}
+.uc{width:100%;background:#242529;border-radius:20px;padding:16px}
+.ui{background:#2d2e33;border:1px solid #3c3e45;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ub{padding:7px 16px;border-radius:999px;border:none;font-weight:700;font-size:13px;cursor:pointer}
+.ub.by{background:#a8c7fa;color:#062e6f}.ub.lk{background:#383a40;color:#7e828a}.ub.ow{background:#243b2c;color:#81c995}
+.bbk{width:100%;margin-top:10px;padding:14px;border-radius:999px;border:none;background:#a8c7fa;color:#062e6f;font-size:15px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="s1" class="scr cov act">
+    <div id="p1"></div>
+    <div class="ct">Закрытый доступ</div>
+    <div class="cs">Введи секретный пароль</div>
+    <input type="text" inputmode="numeric" id="pin" class="pi" placeholder="•••••">
+    <div id="perr" class="er"></div>
+    <button type="button" class="pb" onclick="chk()">Войти</button>
+  </div>
+  <div id="s2" class="scr cov">
+    <div id="p2"></div>
+    <div class="ct" style="font-size:42px">Свинка</div>
+    <div class="cs">Сможешь растопить её сердечко?</div>
+    <button type="button" class="pb" onclick="go('s3');upd()">Играть</button>
+  </div>
+  <div id="s3" class="scr">
+    <div class="hd">
+      <div class="lb" id="tl">Ур. 1/6</div>
+      <div class="hr">
+        <div class="cp">🪙 <span id="cc">25</span></div>
+        <button type="button" class="tb" onclick="go('s4');rclk()">Тапай</button>
+      </div>
+    </div>
+    <div class="st">
+      <div class="bb">
+        <div class="tx"><div class="tl">Мысли свинки</div><div class="tt" id="tt">Опять какой-то наглый тип припёрся...</div></div>
+        <div class="sx"><div class="sl">Свинка говорит</div><div class="sq" id="sq">Хрю! Чего уставился? Проваливай!</div></div>
+      </div>
+      <div class="pw"><div id="df" class="fd">+5</div><div id="p3"></div><div class="sh"></div></div>
+    </div>
+    <div class="pn">
+      <div class="ph"><span id="ml">Уровень 1 из 6</span><span><span id="sv">0</span> / 100</span></div>
+      <div class="bg"><div class="bf" id="bf"></div></div>
+      <div class="sr"><span style="font-size:13px;color:#9aa0a6">Статус отношений</span><span class="sp" id="sb">Агрессия</span></div>
+      <div class="ag" id="ag"></div>
+      <div class="dw" id="fdw"><div class="dh"><span>Угощение</span><button type="button" onclick="tgl()" style="background:none;border:none;color:#9aa0a6">✕</button></div><div class="ag" id="fg"></div></div>
+      <div class="dw" id="odw"><div class="dh"><span>Гардероб</span><button type="button" onclick="tgl()" style="background:none;border:none;color:#9aa0a6">✕</button></div><div class="ag" id="og"></div></div>
+    </div>
+  </div>
+  <div id="s4" class="scr">
+    <div class="hd">
+      <div class="lb" id="cl">Ур. 1/6</div>
+      <div class="hr"><div class="cp">🪙 <span id="cco">25</span></div><button type="button" class="tb bk" onclick="go('s3');upd()">Назад</button></div>
+    </div>
+    <div class="cb">
+      <div style="text-align:center"><div class="pt">Кликер монет</div><div style="font-size:22px;font-weight:800">Тапай по сердечку!</div><div style="font-size:13px;color:#d1c7ca">За тык: <span id="ptp" style="color:#f6ad55;font-weight:700">+1 мон.</span></div></div>
+      <div class="hz"><div class="hp"></div><button type="button" class="hb" onclick="st.c+=st.tp;rclk()"><svg width="110" height="100" viewBox="0 0 110 100"><path d="M55 92C55 92 10 62 10 32 10 16 22 6 36 6c9 0 16 5 19 12 3-7 10-12 19-12 14 0 26 10 26 26 0 30-45 60-45 60Z" fill="#e92c54"/></svg></button></div>
+      <div class="uc"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:12px"><span>Улучшения тыка</span><span id="ul" style="color:#9aa0a6">Уровень 0/3</span></div><div id="uls"></div><button type="button" class="bbk" onclick="go('s3');upd()">Вернуться к свинке</button></div>
+    </div>
+  </div>
+  <div id="s5" class="scr cov">
+    <div id="p4"></div>
+    <div style="font-size:25px;font-weight:800;color:#ad1457;margin:18px 0 10px">Поздравляю, вы прошли игру и завоевали свинку!</div>
+    <div class="cs">Теперь она обожает тебя всем сердцем.</div>
+    <button type="button" class="pb" onclick="rst()">Сыграть ещё раз</button>
+  </div>
+</div> <script>
+const PASS="12512";let st={l:1,s:0,c:25,tp:1,ul:0,o:"none"};
+const LV={
+1:{n:"Агрессия",bg:"#3b2428",cl:"#f28b82",br:"#5c333a",t:"Опять наглый тип припёрся...",s:"Хрю! Чего уставился? Проваливай!",a:[{i:"ps",l:"Толкнуть",c:1,p:-6},{i:"in",l:"Обозвать",c:1,p:-5},{i:"ph",l:"Погладить по голове",c:5,p:4},{i:"cm",l:"Комплимент",c:10,p:6}]},
+2:{n:"Недоверие",bg:"#3d3122",cl:"#fdd663",br:"#614d33",t:"Хм, вроде не совсем безнадёжный...",s:"Ну и чего вернулся? Думаешь, растаю?",a:[{i:"ps",l:"Толкнуть",c:3,p:-8},{i:"in",l:"Обозвать",c:5,p:-7},{i:"ph",l:"Погладить по голове",c:20,p:4},{i:"cm",l:"Комплимент",c:35,p:6},{i:"pr",l:"Похвалить",c:60,p:7},{i:"pc",l:"Погладить по щеке",c:80,p:8}]},
+3:{n:"Друзья",bg:"#1f3833",cl:"#81c995",br:"#2f574f",t:"А с ним весело! Принесёт вкусняшку?",s:"Хрю-ха! Привет, дружище! Как дела?",a:[{i:"ps",l:"Толкнуть",c:10,p:-10},{i:"in",l:"Обозвать",c:15,p:-9},{i:"ph",l:"Погладить по голове",c:45,p:4},{i:"cm",l:"Комплимент",c:70,p:6},{i:"pr",l:"Похвалить",c:95,p:7},{i:"pc",l:"Погладить по щеке",c:120,p:8},{l:"🍎 Угостить едой",sp:"fdw"}]},
+4:{n:"Заинтересованность",bg:"#1f3147",cl:"#8ab4f8",br:"#324d70",t:"Почему я так жду, когда он придёт?..",s:"Хрю! Я как раз о тебе думала!",a:[{i:"ps",l:"Толкнуть",c:25,p:-12},{i:"in",l:"Обозвать",c:30,p:-12},{i:"ph",l:"Погладить по голове",c:80,p:5},{i:"cm",l:"Комплимент",c:110,p:6},{i:"pr",l:"Похвалить",c:150,p:7},{i:"pc",l:"Погладить по щеке",c:190,p:8},{l:"🍰 Угостить едой",sp:"fdw"},{l:"👗 Нарядить свинку",sp:"odw"}]},
+5:{n:"Влюбленность",bg:"#3d2236",cl:"#f48fb1",br:"#663659",t:"Сердечко стучит, когда он рядом...",s:"Хрю-хрю... У меня аж пятачок краснеет!",a:[{i:"ph",l:"Погладить по голове",c:130,p:5},{i:"cm",l:"Комплимент",c:170,p:6},{i:"pr",l:"Похвалить",c:210,p:7},{i:"pc",l:"Погладить по щеке",c:250,p:8},{i:"hg",l:"Обнять",c:310,p:10},{i:"cd",l:"Прижаться",c:360,p:10},{l:"🎂 Угостить едой",sp:"fdw"},{l:"👗 Нарядить свинку",sp:"odw"}]},
+6:{n:"Отношения",bg:"#4a192c",cl:"#ff80ab",br:"#7a2647",t:"Мы идеальная пара! Никому не отдам!",s:"Хрююю! Я так счастлива с тобой!",a:[{i:"pc",l:"Погладить по щеке",c:280,p:5},{i:"cm",l:"Комплимент",c:330,p:6},{i:"hg",l:"Обнять",c:420,p:10},{i:"cd",l:"Прижаться",c:480,p:10},{i:"ks",l:"💋 Поцеловать",c:600,p:15},{l:"🎂 Угостить едой",sp:"fdw"},{l:"👗 Нарядить свинку",sp:"odw"}]}
+};
+const FD=[{i:"fd",n:"Корм",m:3,c:60,p:5},{i:"br",n:"Хлеб",m:3,c:80,p:6},{i:"ck",n:"Печенье",m:3,c:110,p:7},{i:"mt",n:"Мясо",m:3,c:140,p:8},{i:"cn",n:"Конфета",m:4,c:180,p:8},{i:"sw",n:"Сэндвич",m:5,c:260,p:9},{i:"ca",n:"Торт",m:6,c:450,p:12}];
+const OT=[{i:"none",n:"Без одежды",c:0},{i:"bow",n:"Бантик",c:120},{i:"gls",n:"Очки",c:200},{i:"trk",n:"Спорт. костюм",c:320},{i:"crn",n:"Корона",c:450}];
+const RC={
+ps:[{s:"Эй! Ещё раз толкнёшь — укушу!",t:"Вот нахал!"},{s:"ХРЮ! Убери руки!",t:"Бесит!"}],
+in:[{s:"На себя в зеркало смотрел?!",t:"Сам такой!"},{s:"Хрю! Закрой рот, грубиян!",t:"Никакого уважения."}],
+ph:[{s:"Хм... Ну ладно, гладь.",t:"А ведь приятно..."},{s:"Хрю... Тёплые руки.",t:"Он мне нравится."}],
+cm:[{s:"Конечно я шикарная!",t:"Знает толк в красоте!"},{s:"Хрю! Повтори ещё раз!",t:"Кажется, краснею..."}],
+pr:[{s:"Да, я самая умная свинка!",t:"Приятно, когда ценят."},{s:"Ой, засмущал прямо... Спасибо!",t:"С ним так тепло."}],
+pc:[{s:"Хрю... Нежные прикосновения...",t:"Хочется прижаться."},{s:"Ммм, так уютно... Ещё?",t:"Я совсем таю."}],
+hg:[{s:"Хрююю! Как тепло в объятиях!",t:"Никуда не уйду!"},{s:"Обнимай крепче! Я так ждала!",t:"Лучший момент."}],
+cd:[{s:"Ммм... Побудь со мной подольше!",t:"Так спокойно."},{s:"Хрю-хрю... Ты такой родной!",t:"Хочу быть всегда."}],
+ks:[{s:"ХРЮЮЮ! Лучший поцелуй!",t:"Я на седьмом небе!"},{s:"Пятачок горит! Поцелуй ещё!",t:"Я счастлива!"}]
+};
+function pig(ml,oi,fh){const l=fh?6:ml;let bw="",mt="",bl="",ht="",ot="";
+if(l===1){bw='<line x1="65" y1="74" x2="86" y2="83" stroke="#4a1c2a" stroke-width="4"/><line x1="135" y1="74" x2="114" y2="83" stroke="#4a1c2a" stroke-width="4"/>';mt='<path d="M86 128Q100 118 114 128" fill="none" stroke="#4a1c2a" stroke-width="3.5"/>'}
+else if(l===2){mt='<line x1="88" y1="125" x2="112" y2="123" stroke="#4a1c2a" stroke-width="3.5"/>'}
+else if(l===3){mt='<path d="M86 122Q100 132 114 122" fill="none" stroke="#4a1c2a" stroke-width="3.5"/>'}
+else if(l===4){bl='<ellipse cx="64" cy="105" rx="9" ry="5" fill="#ff80ab" opacity=".6"/><ellipse cx="136" cy="105" rx="9" ry="5" fill="#ff80ab" opacity=".6"/>';mt='<path d="M85 121Q100 135 115 121" fill="none" stroke="#4a1c2a" stroke-width="3.5"/>'}
+else{bl='<ellipse cx="64" cy="105" rx="11" ry="6" fill="#ff4081" opacity=".65"/><ellipse cx="136" cy="105" rx="11" ry="6" fill="#ff4081" opacity=".65"/>';mt='<path d="M84 120Q100 138 116 120Z" fill="#d81b60"/>';ht='<path d="M35 45C35 45 22 36 22 27 22 22 26 19 30 19 33 19 34 21 35 23 36 21 37 19 40 19 44 19 48 22 48 27 48 36 35 45 35 45Z" fill="#ff4081"/>'}
+if(oi==="bow")ot='<path d="M100 44L82 32 82 56ZM100 44L118 32 118 56Z" fill="#e91e63"/><circle cx="100" cy="44" r="6" fill="#ad1457"/>';
+if(oi==="gls")ot='<rect x="62" y="80" width="32" height="20" rx="5" fill="#1a1a1a"/><rect x="106" y="80" width="32" height="20" rx="5" fill="#1a1a1a"/><line x1="94" y1="88" x2="106" y2="88" stroke="#1a1a1a" stroke-width="4"/>';
+if(oi==="trk")ot='<path d="M46 132Q100 148 154 132L150 168Q100 178 50 168Z" fill="#2962ff"/><line x1="100" y1="140" x2="100" y2="173" stroke="#fff" stroke-width="3"/>';
+if(oi==="crn")ot='<path d="M76 46L82 24 94 38 100 20 106 38 118 24 124 46Z" fill="#ffd600" stroke="#ff8f00" stroke-width="2"/>';
+return `<svg class="ps" viewBox="0 0 200 190">${ht}<path d="M54 66L42 36 76 52Z" fill="#f48fb1" stroke="#e57399" stroke-width="3"/><path d="M146 66L158 36 124 52Z" fill="#f48fb1" stroke="#e57399" stroke-width="3"/><rect x="66" y="166" width="18" height="16" rx="6" fill="#f48fb1"/><rect x="116" y="166" width="18" height="16" rx="6" fill="#f48fb1"/>${oi==="trk"?ot:""}<circle cx="100" cy="94" r="50" fill="#f8bbd0" stroke="#e57399" stroke-width="3"/>${bl}<circle cx="78" cy="88" r="5.5" fill="#2b1b20"/><circle cx="122" cy="88" r="5.5" fill="#2b1b20"/>${bw}<ellipse cx="100" cy="106" rx="18" ry="13" fill="#f48fb1" stroke="#e57399" stroke-width="2.5"/><circle cx="93" cy="106" r="3" fill="#880e4f"/><circle cx="107" cy="106" r="3" fill="#880e4f"/>${mt}${oi!=="trk"?ot:""}</svg>`}
+function go(id){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("act"));document.getElementById(id).classList.add("act")}
+function chk(){if(document.getElementById("pin").value.trim()===PASS){document.getElementById("perr").textContent="";go("s2")}else{document.getElementById("perr").textContent="Неверный пароль! Введи 12512"}}
+const UP=[{l:1,g:2,c:15},{l:2,g:4,c:40},{l:3,g:8,c:100}];
+function bup(i){const u=UP[i];if(st.ul===i&&st.c>=u.c){st.c-=u.c;st.tp=u.g;st.ul=u.l;rclk()}}
+function rclk(){document.getElementById("cl").textContent=`Ур. ${st.l}/6`;document.getElementById("cco").textContent=st.c;document.getElementById("ptp").textContent=`+${st.tp} мон.`;document.getElementById("ul").textContent=`Уровень ${st.ul}/3`;document.getElementById("uls").innerHTML=UP.map((u,i)=>{let b=st.ul>i?'<button class="ub ow">Куплено</button>':(st.ul===i&&st.c>=u.c?`<button class="ub by" onclick="bup(${i})">Купить</button>`:`<button class="ub lk">${st.ul===i?"Не хватает":"Закрыто"}</button>`);return`<div class="ui"><div><div style="font-size:14px;font-weight:700">+${u.g} монеты за тык</div><div style="font-size:12px;color:#9aa0a6">Цена: 🪙 ${u.c}</div></div>${b}</div>`}).join("")}
+function tgl(id){document.getElementById("fdw").classList.remove("op");document.getElementById("odw").classList.remove("op");if(id)document.getElementById(id).classList.add("op")}
+function dlt(p){const e=document.getElementById("df");e.textContent=p>0?`+${p}`:`${p}`;e.style.color=p>0?"#2e7d32":"#c62828";e.classList.remove("show");void e.offsetWidth;e.classList.add("show")}
+function act(i,c,p){if(st.c<c){document.getElementById("sq").textContent=`Хрю! Нужно ${c} мон., натапай в «Тапай»!`;return}st.c-=c;st.s=Math.max(0,st.s+p);const pl=RC[i]||RC.cm,pk=pl[Math.floor(Math.random()*pl.length)];document.getElementById("tt").textContent=pk.t;document.getElementById("sq").textContent=pk.s;dlt(p);chkl();upd()}
+function gfd(i){const f=FD.find(x=>x.i===i);if(st.c<f.c){document.getElementById("sq").textContent=`Хрю! Нужно ${f.c} мон.!`;return}st.c-=f.c;st.s+=f.p;tgl();document.getElementById("sq").textContent=`Хрю-ням! Вкуснейший ${f.n.toLowerCase()}!`;dlt(f.p);chkl();upd()}
+function eot(i){const o=OT.find(x=>x.i===i);if(o.c>0&&st.o!==i){if(st.c<o.c){document.getElementById("sq").textContent=`Хрю! Нужно ${o.c} мон.!`;return}st.c-=o.c;st.s+=6;dlt(6)}st.o=i;tgl();document.getElementById("sq").textContent="Хрю! Как я выгляжу? Супер!";chkl();upd()}
+function chkl(){if(st.s>=100){if(st.l<6){st.l+=1;st.s=0;document.getElementById("tt").textContent=LV[st.l].t;document.getElementById("sq").textContent=LV[st.l].s}else{document.getElementById("p4").innerHTML=pig(6,st.o,1);go("s5")}}}
+
